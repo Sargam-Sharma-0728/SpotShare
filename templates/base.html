@@ -1,0 +1,15 @@
+{% load static static_version %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}SpotShare{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'vendor/flatpickr.css' %}?v={% static_version 'vendor/flatpickr.css' %}"><script src="{% static 'vendor/flatpickr.min.js' %}?v={% static_version 'vendor/flatpickr.min.js' %}"></script>
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v={% static_version 'css/app.css' %}"><script src="{% static 'vendor/chart.umd.min.js' %}?v={% static_version 'vendor/chart.umd.min.js' %}"></script><script type="importmap">{"imports":{"three":"{% static 'vendor/three.module.js' %}?v={% static_version 'vendor/three.module.js' %}"}}</script></head>
+<body><header class="site-header"><nav class="wrap nav"><a class="brand" href="/">spot<span>share</span></a><button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle navigation">&#9776;</button><div class="nav-links">
+<a href="/explore/"{% if request.path == '/explore/' %} class="active" aria-current="page"{% endif %}>Explore</a>
+{% if user.is_authenticated %}
+{% if is_owner %}<a href="/owner/"{% if request.path == '/owner/' %} class="active" aria-current="page"{% endif %}>Dashboard</a>{% endif %}
+{% if not is_owner %}<a href="/bookings/"{% if request.path == '/bookings/' %} class="active" aria-current="page"{% endif %}>My bookings</a>{% endif %}
+<a href="/owner/listings/new/"{% if request.path == '/owner/listings/new/' or '/owner/listings/' in request.path %} class="active" aria-current="page"{% endif %}>List your space</a>
+{% if is_owner %}<a href="/bookings/"{% if request.path == '/bookings/' %} class="active" aria-current="page"{% endif %}>My bookings</a><a href="/developer/"{% if request.path == '/developer/' %} class="active" aria-current="page"{% endif %}>Developer API</a>{% endif %}
+<details class="user-menu"><summary>{{ user.username }}</summary><form method="post" action="/accounts/logout/">{% csrf_token %}<button>Logout</button></form></details>
+{% else %}<a href="/accounts/login/"{% if request.path == '/accounts/login/' %} class="active" aria-current="page"{% endif %}>Login</a><a href="/accounts/register/"{% if request.path == '/accounts/register/' %} class="active" aria-current="page"{% endif %}>Create account</a>{% endif %}
+</div></nav></header><main class="wrap main">{% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="wrap footer-row"><a class="brand" href="/">spot<span>share</span></a><p>Good spaces. Clear prices. Better local access.</p><a href="/api/docs/">Developer API</a></div></footer><script src="{% static 'js/app.js' %}?v={% static_version 'js/app.js' %}" defer></script>{% block scripts %}{% endblock %}</body></html>
